@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TurboMax | Grande inauguração</title>
+  <meta name="description" content="A TurboMax acabou de estrear. Acesso por apenas R$ 10,00 por mês. Fale com a gente pelo WhatsApp." />
+  <meta property="og:title" content="TurboMax | Grande inauguração" />
+  <meta property="og:description" content="Acesso por apenas R$ 10,00/mês. Chame a gente no WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#eaf2ff" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+
+  <!-- Bibliotecas: GSAP (animações) e canvas-confetti (confete no clique) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    :root {
+      --cream: #eaf2ff;
+      --cream-2: #cfe0ff;
+      --ink: #0a1a3f;
+      --blue: #1463ff;
+      --blue-dark: #0a4bd6;
+      --gold: #ffc23c;
+      --teal: #18b4e8;
+      --violet: #5b5bf0;
+      --whats: #25d366;
+      --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+      --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 1px 1px, rgba(10,26,63,.10) 1px, transparent 0) 0 0 / 22px 22px,
+        var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* ---------- topo ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      letter-spacing: .01em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo__mark {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--blue);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .logo__mark svg { width: 14px; height: 14px; fill: var(--cream); margin-left: 2px; }
+    .logo__tag {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: .62rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 2px 6px;
+      transform: rotate(-4deg);
+    }
+    .pill-whats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .pill-whats:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+    .pill-whats svg { width: 18px; height: 18px; color: #1aa851; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-areas:
+        "intro art"
+        "cta   art";
+      grid-template-rows: 1fr auto;
+      column-gap: clamp(24px, 4vw, 64px);
+      padding: clamp(8px, 2vh, 24px) clamp(18px, 4vw, 48px) clamp(16px, 3vh, 32px);
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .intro {
+      grid-area: intro;
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(12px, 2vh, 20px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 0 rgba(20,99,255,.7);
+      animation: live 1.6s infinite;
+    }
+    @keyframes live {
+      0% { box-shadow: 0 0 0 0 rgba(20,99,255,.7); }
+      70% { box-shadow: 0 0 0 8px rgba(20,99,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(20,99,255,0); }
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(2.6rem, min(6.4vw, 8.5vh), 6.2rem);
+      line-height: .95;
+      letter-spacing: -.005em;
+      text-transform: uppercase;
+    }
+    h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+    h1 .line > span { display: inline-block; }
+    h1 .hl {
+      color: var(--blue);
+      position: relative;
+      white-space: nowrap;
+    }
+    h1 .hl svg {
+      position: absolute;
+      left: -2%;
+      bottom: -.12em;
+      width: 104%;
+      height: .28em;
+      overflow: visible;
+    }
+    h1 .hl svg path {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 9;
+      stroke-linecap: round;
+    }
+
+    /* ---------- PREÇO (destaque principal) ---------- */
+    .price {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(12px, 1.6vw, 20px);
+      background: var(--blue);
+      color: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 10px clamp(16px, 2vw, 26px) 10px 16px;
+      transform: rotate(-2deg);
+      overflow: hidden;
+      margin: 4px 0 6px;
+    }
+    .price::after {               /* brilho passando */
+      content: "";
+      position: absolute;
+      inset: -50% auto -50% -60%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.2s ease-in-out infinite 1.5s;
+    }
+    @keyframes shine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+    .price__label {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-weight: 700;
+      font-size: clamp(.85rem, 1.1vw, 1rem);
+      line-height: 1.15;
+    }
+    .price__kicker {
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .price__value {
+      font-family: var(--display);
+      font-size: clamp(3.6rem, min(7vw, 11vh), 6.4rem);
+      line-height: .85;
+      color: var(--gold);
+      text-shadow: 3px 3px 0 var(--ink);
+      white-space: nowrap;
+      display: flex;
+      align-items: flex-start;
+    }
+    .price__value .cur,
+    .price__value .cents {
+      font-size: .42em;
+      line-height: 1;
+      margin-top: .12em;
+    }
+    .price__value .cur { margin-right: .08em; }
+    .price__value .tail {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .price__value .per {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: .2em;
+      line-height: 1;
+      color: var(--ink);
+      text-shadow: none;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 3px 6px;
+      margin-top: .25em;
+      margin-left: .1em;
+    }
+
+    .lead {
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.55;
+      max-width: 34em;
+      color: #26365f;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .chips li {
+      border: 2px solid var(--ink);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .cta {
+      grid-area: cta;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: clamp(16px, 3vh, 28px);
+    }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 30px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      background: var(--blue);
+      color: #fff;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      text-decoration: none;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s;
+    }
+    .btn:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); background: var(--blue-dark); }
+    .btn:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn__icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--whats);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .btn__icon svg { width: 20px; height: 20px; }
+    .btn__arrow { transition: transform .2s; flex-shrink: 0; }
+    .nowrap { white-space: nowrap; }
+    .btn .nowrap { color: var(--gold); }
+    .btn:hover .btn__arrow { transform: translateX(4px); }
+    .cta__note {
+      font-size: .85rem;
+      color: #4a5a80;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cta__note b { color: #138a43; }
+
+    /* ---------- ilustração ---------- */
+    .art {
+      grid-area: art;
+      min-height: 0;
+      min-width: 0;
+      container-type: size;
+      display: grid;
+      place-items: center;
+    }
+    .stage {
+      position: relative;
+      width: min(100cqw, calc(100cqh * 1.18));
+      aspect-ratio: 1.18;
+    }
+
+    .rays {
+      position: absolute;
+      inset: -6%;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, var(--cream-2) 0deg 9deg, transparent 9deg 18deg);
+      -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%);
+              mask: radial-gradient(circle, #000 35%, transparent 70%);
+      animation: spin 60s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* letreiro de cinema com lâmpadas */
+    .marquee-frame {
+      position: absolute;
+      inset: 8% 4% 10% 4%;
+      border-radius: 26px;
+      background: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 10px 10px 0 rgba(10,26,63,.18);
+    }
+    .marquee-frame .inner {
+      position: absolute;
+      inset: 22px;
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(20,99,255,.16), transparent 60%),
+        #f6f9ff;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .bulb {
+      position: absolute;
+      width: 10px; height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      background: #ffe6a6;
+      box-shadow: 0 0 8px 2px rgba(255,194,60,.85);
+      animation: blink 1.2s steps(1) infinite;
+    }
+    .bulb.odd { animation-delay: .6s; }
+    @keyframes blink {
+      0%   { background: #ffe6a6; box-shadow: 0 0 10px 3px rgba(255,194,60,.9); }
+      50%  { background: #6b5a35; box-shadow: none; }
+    }
+
+    .tv { width: 84%; height: auto; overflow: visible; }
+
+    .ticket {
+      position: absolute;
+      left: -4%;
+      bottom: 0;
+      width: 46%;
+      aspect-ratio: 2.05;
+      background: var(--gold);
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      transform: rotate(-12deg);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 5px 5px 0 var(--ink);
+      -webkit-mask:
+        radial-gradient(circle at 0 50%, transparent 9px, #000 10px) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 9px, #000 10px) right / 51% 100% no-repeat;
+              mask:
+        radial-gradient(circle at 0 50%, transparent 9px, #000 10px) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 9px, #000 10px) right / 51% 100% no-repeat;
+    }
+    .ticket__in {
+      border: 2px dashed rgba(10,26,63,.55);
+      border-radius: 6px;
+      inset: 7% 9%;
+      position: absolute;
+      display: grid;
+      place-content: center;
+      gap: 2px;
+    }
+    .ticket b {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.6rem, 8cqw, 3.4rem);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+    .ticket b .cur {
+      font-size: .55em;
+      vertical-align: .55em;
+      margin-right: .12em;
+    }
+    .ticket small {
+      font-size: clamp(.55rem, 1.7cqw, .85rem);
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .sticker {
+      position: absolute;
+      right: -1%;
+      top: 0;
+      width: 22%;
+      aspect-ratio: 1;
+    }
+    .sticker svg { width: 100%; height: 100%; overflow: visible; }
+    .sticker .ring { animation: spin 14s linear infinite; transform-origin: 60px 60px; transform-box: view-box; }
+
+    .spark {
+      position: absolute;
+      width: 5%;
+      aspect-ratio: 1;
+      color: var(--ink);
+    }
+    .spark svg { width: 100%; height: 100%; }
+
+    /* ---------- faixa de baixo ---------- */
+    .ticker {
+      background: var(--ink);
+      color: var(--gold);
+      border-top: 3px solid var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+      font-family: var(--display);
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .ticker__track {
+      display: inline-flex;
+      animation: scroll 28s linear infinite;
+    }
+    .ticker__track span { padding: 0 18px; }
+    .ticker__track i { font-style: normal; color: #5b9bff; }
+    .ticker__track b { font-weight: 400; color: #fff; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- celular / telas estreitas ---------- */
+    @media (max-width: 860px) {
+      .pill-whats span { display: none; }
+      .pill-whats { padding: 9px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "art" "cta";
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        row-gap: 6px;
+      }
+      .intro { align-self: start; gap: 12px; }
+      .chips { display: none; }
+      h1 { font-size: min(11.5vw, 6.6vh, 4rem); }
+      .lead { display: none; }
+      .badge { font-size: .7rem; }
+      .price { width: calc(100% - 18px); margin-left: 4px; justify-content: space-between; padding: 8px 16px 8px 14px; transform: rotate(-1.5deg); }
+      .ticket { display: none; }
+      .price__value { font-size: min(21vw, 11vh); }
+      .cta { align-items: stretch; padding-top: 6px; }
+      .btn { justify-content: center; padding: 16px 20px; }
+      .cta__note { justify-content: center; }
+    }
+
+    @media (max-height: 640px) and (max-width: 860px) {
+      .badge { display: none; }
+    }
+    @media (max-height: 820px) and (min-width: 861px) {
+      .chips { display: none; }
+    }
+
+    /* telas baixas (celular deitado): sem ilustração, título menor, botão sempre visível */
+    @media (max-height: 520px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+        grid-template-areas: "intro cta";
+        grid-template-rows: auto;
+        align-content: center;
+        align-items: center;
+        column-gap: 20px;
+      }
+      .art, .chips, .lead, .badge { display: none; }
+      .intro { align-self: center; gap: 12px; }
+      h1 { font-size: min(7vw, 12vh); }
+      .price { width: auto; padding: 6px 14px 6px 12px; }
+      .price__value { font-size: min(10vw, 17vh); }
+      .cta { padding-top: 0; align-items: stretch; }
+      .btn { padding: 12px 16px; justify-content: center; }
+      .cta__note { display: none; }
+      .topbar { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 6px; }
+      .ticker { padding-top: 6px; }
+    }
+    @media (max-height: 560px) and (min-width: 861px) {
+      .chips { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== TOPO ===== -->
+    <header class="topbar">
+      <a href="#" class="logo" aria-label="Início">
+        <span class="logo__mark"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <span data-brand>TurboMax</span>
+        <span class="logo__tag">Novo</span>
+      </a>
+      <a class="pill-whats" data-whats href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        <span>Fale com a gente</span>
+      </a>
+    </header>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <main class="hero">
+      <div class="intro">
+        <span class="badge reveal"><span class="dot"></span> Grande inauguração</span>
+
+        <h1>
+          <span class="line"><span>A <span data-brand>TurboMax</span></span></span>
+          <span class="line"><span>acabou de</span></span>
+          <span class="line"><span class="hl">estrear
+            <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path id="swash" d="M4 14 C 50 4, 120 4, 196 10"/></svg>
+          </span></span>
+        </h1>
+
+        <div class="price" id="price">
+          <div class="price__label">
+            <span class="price__kicker">Preço de estreia</span>
+            <span>Acesso mensal<br>por apenas</span>
+          </div>
+          <div class="price__value"><span class="cur">R$</span><span data-preco-reais>10</span><span class="tail"><span class="cents">,<span data-preco-centavos>00</span></span><span class="per">/mês</span></span></div>
+        </div>
+
+        <p class="lead reveal">Diversão sem complicação, do jeito que você gosta e onde você estiver. Estamos começando agora, cuidamos de cada detalhe e atendemos você de pessoa para pessoa.</p>
+
+        <ul class="chips reveal">
+          <li>📍 Onde você estiver</li>
+          <li>🔓 Sem fidelidade</li>
+          <li>💬 Suporte humano</li>
+          <li>🎟️ Condição de lançamento</li>
+        </ul>
+      </div>
+
+      <div class="cta reveal">
+        <a class="btn" id="cta" data-whats href="#" target="_blank" rel="noopener">
+          <span class="btn__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          </span>
+          <span>Quero meu acesso por <span class="nowrap">R$&nbsp;<span data-preco>10,00</span>/mês</span></span>
+          <svg class="btn__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cta__note"><b>●</b> Atendimento pelo WhatsApp · resposta rápida</p>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="stage">
+          <div class="rays"></div>
+
+          <div class="marquee-frame" id="frame">
+            <div class="inner">
+              <svg class="tv" viewBox="0 0 400 290">
+                <!-- antena -->
+                <path d="M170 28 L140 2 M230 28 L262 4" stroke="#0a1a3f" stroke-width="6" stroke-linecap="round"/>
+                <!-- corpo -->
+                <rect x="30" y="26" width="340" height="214" rx="18" fill="#0a1a3f"/>
+                <rect x="46" y="42" width="308" height="182" rx="8" fill="#13285c"/>
+                <!-- banner destaque -->
+                <rect class="tv-banner" x="60" y="56" width="280" height="80" rx="8" fill="#1463ff"/>
+                <rect x="76" y="74" width="110" height="12" rx="6" fill="#fff"/>
+                <rect x="76" y="94" width="76" height="8" rx="4" fill="#cfe0ff"/>
+                <rect x="76" y="110" width="52" height="14" rx="7" fill="#ffc23c"/>
+                <g class="tv-play">
+                  <circle cx="298" cy="96" r="24" fill="#ffc23c" stroke="#0a1a3f" stroke-width="4"/>
+                  <path d="M291 84 L310 96 L291 108 Z" fill="#0a1a3f"/>
+                </g>
+                <!-- miniaturas -->
+                <rect class="tile" x="60"  y="148" width="62" height="62" rx="8" fill="#ffc23c"/>
+                <rect class="tile" x="132" y="148" width="62" height="62" rx="8" fill="#18b4e8"/>
+                <rect class="tile" x="204" y="148" width="62" height="62" rx="8" fill="#5b5bf0"/>
+                <rect class="tile" x="276" y="148" width="64" height="62" rx="8" fill="#7fb2ff"/>
+                <!-- pés -->
+                <path d="M150 240 L128 278 M250 240 L272 278" stroke="#0a1a3f" stroke-width="8" stroke-linecap="round"/>
+                <path d="M110 280 H290" stroke="#0a1a3f" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="ticket" id="ticket">
+            <div class="ticket__in">
+              <small>Ingresso</small>
+              <b><span class="cur">R$</span><span data-preco>10,00</span></b>
+              <small>por mês · Estreia</small>
+            </div>
+          </div>
+
+          <div class="sticker" id="sticker">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="56" fill="#1463ff" stroke="#0a1a3f" stroke-width="4"/>
+              <defs><path id="circ" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/></defs>
+              <g class="ring">
+                <text font-family="DM Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="1.6" fill="#eaf2ff">
+                  <textPath href="#circ" textLength="248" lengthAdjust="spacing">LANÇAMENTO ★ LANÇAMENTO ★</textPath>
+                </text>
+              </g>
+              <path d="M52 46 L74 60 L52 74 Z" fill="#ffc23c" stroke="#0a1a3f" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <span class="spark" style="left:2%;top:12%"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
+          <span class="spark" style="right:4%;bottom:18%;width:4%"><svg viewBox="0 0 24 24"><path fill="#1463ff" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
+          <span class="spark" style="left:46%;top:0;width:3.5%"><svg viewBox="0 0 24 24"><path fill="#18b4e8" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== FAIXA ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker">
+        <span>Acesso por R$ <b data-preco>10,00</b>/mês <i>★</i></span><span>Estreia <i>★</i></span><span>Sem complicação <i>★</i></span><span>Suporte humano <i>★</i></span><span>Acesso por R$ <b data-preco>10,00</b>/mês <i>★</i></span><span>Lançamento <i>★</i></span><span>Sem fidelidade <i>★</i></span><span>Novidade <i>★</i></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIGURAÇÃO — edite só aqui
+       ========================================================= */
+    const CONFIG = {
+      marca: "TurboMax",
+      // 55 + DDD + número, só dígitos. Ex.: "5511912345678"
+      whatsapp: "558199033917",
+      preco: "10,00",   // preço que aparece na página (sem o R$)
+      mensagem: "Olá! Vi o lançamento da TurboMax e quero garantir meu acesso de estreia por R$ {preco} por mês."
+    };
+    /* ========================================================= */
+
+    (function () {
+      // Marca e links do WhatsApp
+      document.querySelectorAll("[data-brand]").forEach(el => el.textContent = CONFIG.marca);
+      document.title = CONFIG.marca + " | Grande inauguração";
+      const [reais, centavos = "00"] = CONFIG.preco.split(",");
+      document.querySelectorAll("[data-preco]").forEach(el => el.textContent = CONFIG.preco);
+      document.querySelectorAll("[data-preco-reais]").forEach(el => el.textContent = reais);
+      document.querySelectorAll("[data-preco-centavos]").forEach(el => el.textContent = centavos);
+      const msg = CONFIG.mensagem.replace("{preco}", CONFIG.preco);
+      const link = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+      document.querySelectorAll("[data-whats]").forEach(a => a.href = link);
+
+      // Faixa infinita: duplica o conteúdo para o loop não ter emenda
+      const track = document.getElementById("ticker");
+      track.innerHTML += track.innerHTML;
+
+      // Lâmpadas do letreiro em volta da moldura
+      const frame = document.getElementById("frame");
+      function placeBulbs() {
+        frame.querySelectorAll(".bulb").forEach(b => b.remove());
+        const w = frame.clientWidth, h = frame.clientHeight, pad = 11;
+        const gap = Math.max(20, Math.min(30, w / 18));
+        const pts = [];
+        const nx = Math.max(2, Math.round((w - pad * 2) / gap));
+        const ny = Math.max(2, Math.round((h - pad * 2) / gap));
+        for (let i = 0; i <= nx; i++) { const x = pad + (w - pad * 2) * i / nx; pts.push([x, pad]); }
+        for (let i = 1; i <= ny; i++) { const y = pad + (h - pad * 2) * i / ny; pts.push([w - pad, y]); }
+        for (let i = nx - 1; i >= 0; i--) { const x = pad + (w - pad * 2) * i / nx; pts.push([x, h - pad]); }
+        for (let i = ny - 1; i >= 1; i--) { const y = pad + (h - pad * 2) * i / ny; pts.push([pad, y]); }
+        const frag = document.createDocumentFragment();
+        pts.forEach(([x, y], i) => {
+          const b = document.createElement("span");
+          b.className = "bulb" + (i % 2 ? " odd" : "");
+          b.style.left = x + "px";
+          b.style.top = y + "px";
+          frag.appendChild(b);
+        });
+        frame.appendChild(frag);
+      }
+      placeBulbs();
+      if ("ResizeObserver" in window) new ResizeObserver(placeBulbs).observe(frame);
+      else window.addEventListener("resize", placeBulbs);
+
+      // Confete ao clicar no botão (o WhatsApp abre normalmente)
+      document.getElementById("cta").addEventListener("click", function () {
+        if (typeof confetti !== "function") return;
+        const r = this.getBoundingClientRect();
+        const origin = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight };
+        const colors = ["#1463ff", "#ffc23c", "#18b4e8", "#5b5bf0", "#0a1a3f"];
+        confetti({ particleCount: 90, spread: 75, startVelocity: 42, origin, colors });
+        setTimeout(() => confetti({ particleCount: 50, spread: 110, startVelocity: 30, origin, colors }), 160);
+      });
+
+      // Animações de entrada (GSAP). Se a biblioteca não carregar, a página fica normal.
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        tl.from(".topbar", { y: -30, opacity: 0, duration: .6 })
+          .from(".badge", { y: 16, opacity: 0, duration: .5 }, "-=.3")
+          .from("h1 .line > span", { yPercent: 110, duration: .8, stagger: .12 }, "-=.25")
+          .from("#swash", { strokeDasharray: 220, strokeDashoffset: 220, duration: .7, ease: "power2.inOut" }, "-=.3")
+          .from("#price", { scale: 0, rotation: -14, duration: .7, ease: "back.out(2.2)" }, "-=.45")
+          .from(".lead", { y: 16, opacity: 0, duration: .5 }, "-=.5")
+          .from(".chips li", { y: 12, opacity: 0, duration: .35, stagger: .06 }, "-=.3")
+          .from(".cta", { y: 20, opacity: 0, duration: .5 }, "-=.2")
+          .from(".marquee-frame", { scale: .85, opacity: 0, duration: .8, ease: "back.out(1.6)" }, .35)
+          .from(".tile", { y: 30, opacity: 0, duration: .5, stagger: .08 }, .8)
+          .from(".tv-play", { scale: 0, transformOrigin: "50% 50%", duration: .5, ease: "back.out(2.5)" }, 1.1)
+          .from("#ticket", { x: -60, rotation: -40, opacity: 0, duration: .8, ease: "back.out(1.4)" }, .9)
+          .from("#sticker", { scale: 0, rotation: -90, duration: .7, ease: "back.out(2)" }, 1.1)
+          .from(".spark", { scale: 0, duration: .4, stagger: .1 }, 1.2)
+          .from(".ticker", { yPercent: 100, duration: .5 }, .5);
+
+        // Garantia: se a animação travar (aba em segundo plano, celular lento), mostra tudo
+        setTimeout(function () { if (tl.progress() < 1) tl.progress(1); }, 3500);
+
+        // Movimentos contínuos: só começam depois que a entrada termina
+        tl.eventCallback("onComplete", function () {
+          gsap.set("#price", { scale: 1, rotation: -2 });
+          gsap.to("#price", { scale: 1.025, rotation: -3, duration: .9, yoyo: true, repeat: -1, ease: "sine.inOut" });
+          gsap.to("#ticket", { y: -10, rotation: -9, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
+          gsap.to(".spark", { scale: .55, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: .35 });
+          gsap.to(".tv-play", { scale: 1.08, transformOrigin: "50% 50%", duration: .9, yoyo: true, repeat: -1, ease: "sine.inOut" });
+        });
+
+        // Ilustração acompanha o mouse levemente (só no computador)
+        if (matchMedia("(pointer: fine)").matches) {
+          const stage = document.querySelector(".stage");
+          window.addEventListener("mousemove", e => {
+            const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5);
+            gsap.to(stage, { rotationY: dx * 8, rotationX: -dy * 8, x: dx * 10, y: dy * 10, transformPerspective: 900, duration: .8, ease: "power2.out" });
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
